@@ -1,5 +1,7 @@
 # PGL Registry
 
+![Vercel](https://img.shields.io/badge/Vercel-deploy-000000?logo=vercel&logoColor=white)
+
 Página estática (sem build) onde alunos cadastram a senha da sua matrícula
 para depois obter um token de acesso ao [pgl_proxy](https://github.com/)
 via o pacote [`pgl_auth`](https://pypi.org/project/pgl-auth/)
@@ -54,4 +56,12 @@ token = PGLAuthClient().login(registration_number="...", senha="...")
 
 from langchain_openai import ChatOpenAI
 llm = ChatOpenAI(base_url="https://pgl-proxy.vercel.app/v1", api_key=token)
+```
+
+## Architecture overview
+
+```mermaid
+flowchart LR
+    repo["pgl-registry-front"]
+    repo --> files["arquivos do projeto"]
 ```
